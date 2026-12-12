@@ -33,10 +33,7 @@
       <SunIcon v-if="theme === 'light'" />
       <MoonIcon v-else />
     </Button>
-    <template v-if="!user">
-      <Button size="sm" as-child><a href="/login">{{ messages.nav.signIn }}</a></Button>
-    </template>
-    <template v-else>
+    <template v-if="user">
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
           <Button type="button" variant="ghost" size="icon" class="rounded-full" :aria-label="t(messages.nav.accountMenu, { name: currentUserName })">
