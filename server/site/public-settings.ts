@@ -34,7 +34,7 @@ const CACHE_TTL_MS = 60_000;
 let settingsCache: CacheEntry | null = null;
 
 export const DEFAULT_FOOTER_TEXT = "aiark365.com";
-export const DEFAULT_SUPPORT_CONTACT = "联系客服Telegram|https://t.me/fifeuk";
+export const DEFAULT_SUPPORT_CONTACT = "联系客服Telegram|https://t.me/aiark365x";
 
 const defaultSettings: SiteSettingRecord = {
   id: 1,
