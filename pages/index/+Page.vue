@@ -1,6 +1,6 @@
 <template>
   <main class="flex min-h-screen flex-col bg-muted/30">
-    <header class="fixed inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur">
+    <header class="fixed inset-x-0 top-0 z-50 border-b bg-background/85 backdrop-blur-md">
       <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <a href="/" class="flex min-w-0 items-center gap-2 font-semibold">
           <img :src="brandLogoUrl" :alt="`${site.name} Logo`" class="size-9 shrink-0 rounded-md object-contain" />
@@ -12,12 +12,12 @@
       </div>
     </header>
 
-    <section class="border-b bg-background pt-16">
+    <section class="border-b bg-background/80 pt-16 backdrop-blur-xs">
       <div class="mx-auto grid max-w-6xl gap-5 px-5 py-8 sm:grid-cols-[minmax(0,1fr)_22rem] sm:items-center">
         <div v-if="localizedNotice" class="flex min-w-0 items-center gap-3 text-sm leading-6 text-muted-foreground">
           <div class="flex shrink-0 items-center gap-1.5">
-            <InfoIcon class="size-4 shrink-0 text-foreground" />
-            <button type="button" class="cursor-pointer text-xs font-medium text-foreground underline underline-offset-4 hover:opacity-80" @click="noticeDetailOpen = true">{{ messages.storefront.noticeViewFull }}</button>
+            <InfoIcon class="size-4 shrink-0 text-primary" />
+            <button type="button" class="cursor-pointer text-xs font-medium text-primary underline underline-offset-4 hover:opacity-80" @click="noticeDetailOpen = true">{{ messages.storefront.noticeViewFull }}</button>
           </div>
           <div class="min-w-0 max-w-[28.8rem] overflow-hidden whitespace-nowrap">
             <p v-if="!shouldMarqueeNotice" class="m-0 truncate" :title="localizedNotice">{{ localizedNotice }}</p>
@@ -33,7 +33,7 @@
         <p v-else class="text-sm text-muted-foreground">{{ localizedSubtitle || messages.storefront.fallbackSubtitle }}</p>
         <div class="relative">
           <SearchIcon class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input v-model="query" class="pl-9" :placeholder="messages.storefront.searchProducts" :aria-label="messages.storefront.searchProducts" />
+          <Input v-model="query" class="bg-background pl-9" :placeholder="messages.storefront.searchProducts" :aria-label="messages.storefront.searchProducts" />
         </div>
       </div>
     </section>
@@ -73,7 +73,7 @@
       </div>
 
       <div v-if="visibleProducts.length" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <article v-for="product in visibleProducts" :key="product.id" class="group overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-lg">
+        <article v-for="product in visibleProducts" :key="product.id" class="group overflow-hidden rounded-xl border bg-card transition-all hover:border-primary/30 hover:shadow-lg">
           <a :href="`/product/${product.slug}`" class="block">
             <div class="relative aspect-4/3 overflow-hidden bg-muted">
               <img :src="product.coverImage || defaultProductImage" :alt="productName(product)" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
@@ -84,15 +84,15 @@
               <p v-if="productSubtitle(product)" class="mt-1 line-clamp-1 text-xs text-muted-foreground">{{ productSubtitle(product) }}</p>
               <div class="mt-auto flex items-end justify-between gap-2 pt-3">
                 <span :class="stockClass(product)" class="text-xs">{{ stockLabel(product) }}</span>
-                <span class="shrink-0 text-lg font-semibold tabular-nums">{{ product.price }}<CurrencyHint /></span>
+                <span class="shrink-0 text-lg font-semibold tabular-nums text-primary">{{ product.price }}<CurrencyHint /></span>
               </div>
             </div>
           </a>
         </article>
       </div>
 
-      <div v-else class="mt-6 border border-dashed bg-background px-6 py-16 text-center">
-        <PackageOpenIcon class="mx-auto size-8 text-muted-foreground" />
+      <div v-else class="mt-6 rounded-xl border border-dashed bg-card px-6 py-16 text-center shadow-xs">
+        <PackageOpenIcon class="mx-auto size-8 text-primary/70" />
         <h3 class="mt-4 text-base font-semibold">{{ messages.storefront.noProducts }}</h3>
         <p class="mt-2 text-sm text-muted-foreground">{{ messages.storefront.noProductsDescription }}</p>
       </div>
